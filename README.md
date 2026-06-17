@@ -104,42 +104,11 @@ You can deploy this project using either the Vercel CLI or via GitHub integratio
 2. Go to [vercel.com](https://vercel.com/) and import the repository.
 3. Vercel will auto-detect Vite. Click **Deploy**.
 
----
-
-### 4. Deploying to Netlify
-
-#### Option A: Netlify CLI
-1. Install Netlify CLI globally:
-   ```bash
-   npm install -g netlify-cli
-   ```
-2. Run the build command locally:
-   ```bash
-   npm run build
-   ```
-3. Deploy the build directory:
-   ```bash
-   netlify deploy --dir=dist
-   ```
-4. To deploy to production:
-   ```bash
-   netlify deploy --prod --dir=dist
-   ```
-
-#### Option B: Netlify Dashboard (Git Integration)
-1. Push your code to a GitHub repository.
-2. Log into [netlify.com](https://www.netlify.com/) and click **Add new site** -> **Import an existing project**.
-3. Select your repository.
-4. Set **Build command** to `npm run build` and **Publish directory** to `dist`.
-5. Click **Deploy site**.
-
 > [!NOTE]
-> **Vite Routing Configuration for Netlify & Vercel**
-> To support client-side routing on hard refreshes (React Router), make sure to include redirect configurations:
-> - **Netlify**: Create a `_redirects` file in the `public/` directory containing `/* /index.html 200`.
-> - **Vercel**: In the root, add a `vercel.json` file containing:
->   ```json
->   {
->     "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
->   }
->   ```
+> **Vite Routing Configuration for Vercel**
+> To support client-side routing on hard refreshes (React Router), ensure a `vercel.json` file is present in the project root with the following configuration:
+> ```json
+> {
+>   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+> }
+> ```
